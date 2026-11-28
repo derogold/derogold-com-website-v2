@@ -13,14 +13,14 @@ def row(title,body):return f'<div class="row"><h3>{title}</h3><div>{body}</div><
 def section(title,body,id=''):return f'<section id="{id}"><h2>{title}</h2>{body}</section>'
 def intro(title,body):return f'<div class="intro"><h1>{title}</h1><p>{body}</p></div>'
 def footer():
- groups=[('DeroGold',[('Downloads','downloads.html'),('People','team.html'),('Contact','mailto:contact@derogold.com')]),('Network',[('Blockchain bootstrap',boot),('Block explorer',explorer),('DoubleMint pool',pool),('Documentation',docs),('API feed','https://api.derogold.online/info')]),('Social',[('Reddit','https://www.reddit.com/r/DeroGold'),('X','https://x.com/derogold'),('YouTube','https://www.youtube.com/c/DeroGold/videos'),('Discord','https://discordapp.com/invite/j2aSNFn'),('GitHub','https://github.com/derogold'),('Facebook','https://www.facebook.com/DeroGold/'),('Medium','https://medium.com/@DeroGold'),('CoinGecko','https://www.coingecko.com/en/coins/derogold'),('BitcoinTalk','https://bitcointalk.org/index.php?topic=5088519.0')])]
+ groups=[('DeroGold',[('Downloads','downloads.html'),('People','team.html'),('Contact','mailto:contact@derogold.com')]),('Network',[('Blockchain bootstrap',boot),('Block explorer',explorer),('DoubleMint pool',pool),('Documentation',docs),('API feed','https://api.derogold.online/info'),('MiningPoolStats','https://miningpoolstats.stream/derogold')]),('Social',[('Reddit','https://www.reddit.com/r/DeroGold'),('X','https://x.com/derogold'),('YouTube','https://www.youtube.com/c/DeroGold/videos'),('Discord','https://discordapp.com/invite/j2aSNFn'),('GitHub','https://github.com/derogold'),('Facebook','https://www.facebook.com/DeroGold/'),('Medium','https://medium.com/@DeroGold'),('CEXSwap','https://cexswap.cc/trade/DEGO-DOGE'),('BitcoinTalk','https://bitcointalk.org/index.php?topic=5088519.0')])]
  parts=[]
  for title,items in groups:
   links=[]
   for label,url in items:
    icon=''
-   if title=='Social' and label in ('CoinGecko','BitcoinTalk'):
-    symbol='<circle cx="8" cy="8" r="5.8"/><path d="M5 9l2-3 2 1 2-2"/>' if label=='CoinGecko' else '<path d="M2 3h12v8H7l-3 3v-3H2z"/><path d="M5 6h6"/>'
+   if title=='Social' and label in ('CEXSwap','BitcoinTalk'):
+    symbol='<circle cx="8" cy="8" r="5.8"/><path d="M5 9l2-3 2 1 2-2"/>' if label=='CEXSwap' else '<path d="M2 3h12v8H7l-3 3v-3H2z"/><path d="M5 6h6"/>'
     icon='<svg class="social-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none">'+symbol+'</svg>'
    elif title=='Social':
     icon='<span aria-hidden="true" class="social-icon '+('x-mark">𝕏' if label=='X' else 'socicon-'+label.lower()+'">')+'</span>'
