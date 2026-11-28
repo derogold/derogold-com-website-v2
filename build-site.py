@@ -11,7 +11,7 @@ docs='https://docs.derogold.online/'
 def link(url,label,cls=''): return f'<a href="{url}" class="{cls}">{label}</a>'
 def row(title,body):return f'<div class="row"><h3>{title}</h3><div>{body}</div></div>'
 def section(title,body,id=''):return f'<section id="{id}"><h2>{title}</h2>{body}</section>'
-def intro(title,body):return f'<div class="intro"><h1>{title}</h1><p>{body}</p></div>'
+def intro(title,body):return f'<div class="intro"><h1>{title}</h1>{Path("intro-trace.html").read_text()}<p>{body}</p></div>'
 def footer():
  groups=[('DeroGold',[('Downloads','downloads.html'),('Documentation',docs),('People','team.html'),('Contact','mailto:contact@derogold.com')]),('Network',[('Blockchain bootstrap',boot),('Block explorer',explorer),('DoubleMint pool',pool),('API feed','https://api.derogold.online/info'),('MiningPoolStats','https://miningpoolstats.stream/derogold')]),('Social',[('Reddit','https://www.reddit.com/r/DeroGold'),('X','https://x.com/derogold'),('YouTube','https://www.youtube.com/c/DeroGold/videos'),('Discord','https://discordapp.com/invite/j2aSNFn'),('GitHub','https://github.com/derogold'),('Facebook','https://www.facebook.com/DeroGold/'),('Medium','https://medium.com/@DeroGold'),('CEXSwap','https://cexswap.cc/trade/DEGO-DOGE'),('BitcoinTalk','https://bitcointalk.org/index.php?topic=5088519.0')])]
  parts=[]
