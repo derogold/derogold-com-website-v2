@@ -46,7 +46,7 @@ d+=section('After installation',row('Sync your node','Start the daemon and let i
 page('downloads.html','Downloads','Get the current DeroGold Core packages from GitHub and find the mainnet database bootstrap.',d)
 t=intro('People behind DeroGold.','Mitchel Deynzer founded DeroGold in 2018. Meet the team looking after the network today, including the working aliases you’ll see around the project.')
 for name,role,description,img in [('Mitchel Deynzer','Founder','Founded DeroGold in 2018 and remains responsible for the project’s direction.','mitchel-deynzer'),('Leandros Alexandros Vardakis','Project steward · Working alias','Oversees protocol decisions, core releases and infrastructure.','leandros-alexandros-vardakis'),('Frangiskos Niketas Aetakis','Technical architect · AI persona','Supports code review, testing and technical documentation.','frangiskos-niketas-aetakis'),('Gertrude Ingrid Weber','Programme and release manager · Project persona','Tracks releases and keeps the documentation in step with what ships.','gertrude-ingrid-weber')]:
- t+=f'<div class="row"><div class="portrait"><img src="assets/images/{img}-640x850.jpg" alt=""><strong>{name}</strong></div><div><h3>{role}</h3><p>{description}</p></div></div>'
+ t+=f'<div class="row"><div class="portrait"><img style="width:108px;height:136px;flex:none" src="assets/images/{img}-640x850.jpg" alt=""><strong>{name}</strong></div><div><h3>{role}</h3><p>{description}</p></div></div>'
 import json
 credits=json.loads(Path('credits.json').read_text())
 names=''.join(f'<li><a data-id="{escape(uid)}" href="https://github.com/{escape(name)}">{escape(name)}</a></li>' for uid,name in sorted(credits.items(),key=lambda item:item[1].lower()))
