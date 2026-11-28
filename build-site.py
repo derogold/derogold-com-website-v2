@@ -1,5 +1,8 @@
 from pathlib import Path
 from html import escape
+import hashlib
+css_file="dego-"+hashlib.sha256(Path("dego.css").read_bytes()).hexdigest()[:12]+".css"
+Path(css_file).write_bytes(Path("dego.css").read_bytes())
 core='https://github.com/derogold/derogold-core'
 boot='https://bootstrap.derogold.online/'
 pool='https://pool.derogold.online/'
@@ -24,7 +27,7 @@ def footer():
 def page(f,title,desc,body):
  nav=''.join(f'<a href="{u}"'+(' aria-current="page"' if f==u else '')+f'>{t}</a>' for u,t in [('index.html','Network'),('downloads.html','Downloads'),('team.html','People')])
  logo='assets/images/derogold-hi-res-logo-2-96x96.png'
- Path(f).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(desc)}"><title>{escape(title)} · DeroGold</title><link rel="icon" href="{logo}"><link rel="stylesheet" href="assets/socicon/css/styles.css"><link rel="stylesheet" href="dego.css"></head><body id="top"><a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main"><a class="brand" href="index.html"><img src="{logo}" alt="">DeroGold</a>{nav}</nav></header><main class="wrap" id="main">{body}</main>{footer()}</body></html>''')
+ Path(f).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(desc)}"><title>{escape(title)} · DeroGold</title><link rel="icon" href="{logo}"><link rel="stylesheet" href="assets/socicon/css/styles.css"><link rel="stylesheet" href="{css_file}"></head><body id="top"><a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main"><a class="brand" href="index.html"><img src="{logo}" alt="">DeroGold</a>{nav}</nav></header><main class="wrap" id="main">{body}</main>{footer()}</body></html>''')
 home=f'''<div class="intro split"><div><h1>The DeroGold network.</h1><p>DEGO is the coin of an independent, CPU-mined blockchain. Run the node yourself, use its wallet to send a payment, or put a CPU to work on the next block.</p>{link("downloads.html","Get DeroGold Core","button")}</div><aside class="plate"><h2>Mainnet parameters</h2><dl><div><dt>Block target</dt><dd>5 minutes</dd></div><div><dt>Proof of work</dt><dd>CryptoNight UPX/2</dd></div><div><dt>Launched</dt><dd>December 2018</dd></div></dl></aside></div>'''
 home+=section('On the network',row('Follow a block','Look up a block by height or check whether a transaction has landed. '+link(explorer,'Open the explorer →'))+row('Start a node','Sync from the first block, or start with a copy of the mainnet database and catch up from there. '+link(boot,'Get the bootstrap →'))+row('Mine DEGO','DoubleMint publishes its connection details, pool hashrate, blocks and payouts. '+link(pool,'Visit the mining pool →')))
 home+=section('Network history',
