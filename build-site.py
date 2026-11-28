@@ -9,10 +9,22 @@ def link(url,label,cls=''): return f'<a href="{url}" class="{cls}">{label}</a>'
 def row(title,body):return f'<div class="row"><h3>{title}</h3><div>{body}</div></div>'
 def section(title,body,id=''):return f'<section id="{id}"><h2>{title}</h2>{body}</section>'
 def intro(title,body):return f'<div class="intro"><h1>{title}</h1><p>{body}</p></div>'
+def footer():
+ groups=[('DeroGold',[('Downloads','downloads.html'),('People','team.html'),('Contact','mailto:contact@derogold.com'),('CoinGecko','https://www.coingecko.com/en/coins/derogold'),('BitcoinTalk','https://bitcointalk.org/index.php?topic=5088519.0')]),('Network',[('Blockchain bootstrap',boot),('Block explorer',explorer),('DoubleMint pool',pool),('Documentation',docs),('API feed','https://api.derogold.online/info')]),('Social',[('Reddit','https://www.reddit.com/r/DeroGold'),('X','https://x.com/derogold'),('YouTube','https://www.youtube.com/c/DeroGold/videos'),('Discord','https://discordapp.com/invite/j2aSNFn'),('GitHub','https://github.com/derogold'),('Facebook','https://www.facebook.com/DeroGold/'),('Medium','https://medium.com/@DeroGold')])]
+ parts=[]
+ for title,items in groups:
+  links=[]
+  for label,url in items:
+   icon=''
+   if title=='Social':
+    icon='<span aria-hidden="true" class="social-icon '+('x-mark">𝕏' if label=='X' else 'socicon-'+label.lower()+'">')+'</span>'
+   links.append('<li>'+link(url,icon+label)+'</li>')
+  parts.append('<div><h2>'+title+'</h2><ul>'+''.join(links)+'</ul></div>')
+ return '<footer id="contacts2-9"><div class="wrap foot-grid">'+''.join(parts)+'</div></footer>'
 def page(f,title,desc,body):
  nav=''.join(f'<a href="{u}"'+(' aria-current="page"' if f==u else '')+f'>{t}</a>' for u,t in [('index.html','Network'),('downloads.html','Downloads'),('team.html','People')])
  logo='assets/images/derogold-hi-res-logo-2-96x96.png'
- Path(f).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(desc)}"><title>{escape(title)} · DeroGold</title><link rel="icon" href="{logo}"><link rel="stylesheet" href="dego.css"></head><body id="top"><a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main"><a class="brand" href="index.html"><img src="{logo}" alt="">DeroGold</a>{nav}</nav></header><main class="wrap" id="main">{body}</main><footer id="contacts2-9"><div class="wrap"><strong>DeroGold</strong>{link(boot,"Bootstrap")}{link(explorer,"Explorer")}{link(pool,"DoubleMint")}{link(docs,"Docs")}{link(core,"GitHub")}{link("mailto:contact@derogold.com","Contact")}{link("https://discordapp.com/invite/j2aSNFn","Discord")}</div></footer></body></html>''')
+ Path(f).write_text(f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="{escape(desc)}"><title>{escape(title)} · DeroGold</title><link rel="icon" href="{logo}"><link rel="stylesheet" href="assets/socicon/css/styles.css"><link rel="stylesheet" href="dego.css"></head><body id="top"><a class="skip" href="#main">Skip to content</a><header><nav class="wrap" aria-label="Main"><a class="brand" href="index.html"><img src="{logo}" alt="">DeroGold</a>{nav}</nav></header><main class="wrap" id="main">{body}</main>{footer()}</body></html>''')
 home=f'''<div class="intro split"><div><h1>The DeroGold network.</h1><p>DEGO is the coin of an independent, CPU-mined blockchain. Run the node yourself, use its wallet to send a payment, or put a CPU to work on the next block.</p>{link("downloads.html","Get DeroGold Core","button")}</div><aside class="plate"><h2>Mainnet parameters</h2><dl><div><dt>Block target</dt><dd>5 minutes</dd></div><div><dt>Proof of work</dt><dd>CryptoNight UPX/2</dd></div><div><dt>Launched</dt><dd>December 2018</dd></div></dl></aside></div>'''
 home+=section('On the network',row('Follow a block','Look up a block by height or check whether a transaction has landed. '+link(explorer,'Open the explorer →'))+row('Start a node','Sync from the first block, or start with a copy of the mainnet database and catch up from there. '+link(boot,'Get the bootstrap →'))+row('Mine DEGO','DoubleMint publishes its connection details, pool hashrate, blocks and payouts. '+link(pool,'Visit the mining pool →')))
 home+=section('Network history',
